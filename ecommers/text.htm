@@ -1,0 +1,29 @@
+     <script>
+(() => {
+  'use strict'
+
+  const forms = document.querySelectorAll('.needs-validation')
+
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+
+      if (!form.checkValidity()) {
+        // invalid হলে submit বন্ধ
+        event.preventDefault()
+        event.stopPropagation()
+      } else {
+        // valid হলে popup দেখাবে
+        event.preventDefault() // optional: page reload বন্ধ রাখতে
+        alert('Form submitted successfully!');
+        
+        // যদি সত্যিকারের submit চাও, নিচের লাইন ব্যবহার করো
+        // form.submit();
+      }
+
+      form.classList.add('was-validated')
+    }, false)
+  })
+})();
+
+
+</script>
